@@ -1,0 +1,8 @@
+{
+  "redirects": [{ "source": "/index.html", "destination": "/", "permanent": false }],
+  "rewrites": [
+    { "source": "/", "destination": "/api/front" },
+    { "source": "/pieces/:slug", "destination": "/api/piece?slug=:slug" }
+  ],
+  "functions": { "api/*.js": { "includeFiles": "api/_*.html" } }
+}

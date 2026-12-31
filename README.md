@@ -1,17 +1,12 @@
 # The Dark Ages Chronicle
 
-Public journal site: https://yavin-dark-ages-chronicle.vercel.app/
+Public site: https://yavin-dark-ages-chronicle.vercel.app/ (Vercel publishes `main`).
 
-This repository is the site. Vercel publishes `main` from here. Anyone can read the pages. There is no sign-in.
+The pieces are **not** in this repository. They live in the `yavin-journals` Supabase database and are written, edited and published from the private desk (repo `journals-desk`). Do not add pieces here as HTML files.
 
-## Where the text lives
+- `api/_front.html` front page text and layout; the list of pieces is filled in
+- `api/_piece.html` layout of a piece
+- `api/front.js`, `api/piece.js` read published records and fill the layouts
+- `dac.css`, `site.css` the look
 
-- `index.html` is the front page, including the journal sentence and the list of publications.
-- `pieces/` holds one HTML file per published piece. The words of each piece are in that file.
-- `dac.css` and `site.css` are the look of the site.
-
-Edit a piece by editing its file in `pieces/`. Add a piece by adding a file there and a link on `index.html`.
-
-Negative Space is a separate public site: https://yavin-negative-space.vercel.app/ from https://github.com/MasterWoxxer/yavin-negative-space
-
-Transparent Peer Review is a separate public site: https://yavin-transparent-peer-review.vercel.app/ from https://github.com/MasterWoxxer/yavin-transparent-peer-review
+Vercel settings needed: `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY` (public, read-only).
