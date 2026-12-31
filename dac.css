@@ -63,6 +63,23 @@ ul.sources li { display: grid; gap: 2px; }
 ul.sources span { color: var(--muted); font-size: 16px; overflow-wrap: anywhere; }
 .article p { overflow-wrap: anywhere; }
 
+/* Index box: left sidebar on wide screens, a fold-out at the top on phones */
+.index { margin-top: 32px; border: 1px solid var(--rule); background: rgba(255, 246, 225, 0.45); padding: 14px 18px; font-family: "Source Serif 4", Georgia, serif; font-size: 17px; line-height: 1.4; }
+.index summary { cursor: pointer; font-family: var(--sans); font-size: 15px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); }
+.index h3 { margin: 18px 0 6px; font-family: var(--sans); font-size: 14px; font-weight: 600; letter-spacing: 0.06em; color: var(--muted); }
+.index ul { list-style: none; }
+.index li a { display: flex; justify-content: space-between; gap: 12px; padding: 5px 8px; margin: 0 -8px; color: var(--ink); text-decoration: none; }
+.index li a:hover { color: var(--accent); }
+.index li a[aria-current] { background: var(--accent); color: #f8efdc; }
+.index li span { font-variant-numeric: tabular-nums; }
+.showing { margin-bottom: 24px; font-family: "Source Serif 4", Georgia, serif; }
+.tags { margin-top: 14px; font-family: "Source Serif 4", Georgia, serif; font-size: 17px; }
+#publications { scroll-margin-top: 12px; }
+@media (min-width: 1000px) {
+  .with-index { max-width: 1160px; display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: 0 52px; align-items: start; }
+  .index { position: sticky; top: 20px; margin-top: 40px; max-height: calc(100vh - 40px); overflow-y: auto; }
+}
+
 /* Small caps labels in Cinzel */
 .topbar, .masthead .kicker, h2, .status, footer, .masthead .issue { font-family: var(--sans); }
 .topbar { letter-spacing: 0.1em; }
