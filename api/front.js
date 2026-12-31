@@ -2,7 +2,7 @@ const fs = require('fs');
 const path = require('path');
 const { esc, day, read, send } = require('./_lib');
 const page = fs.readFileSync(path.join(__dirname, '_front.html'), 'utf8');
-const fill = (index, showing, list) => page
+const fill = (pinned, index, showing, list) => page.replace('<!--PINNED-->', () => pinned)
   .replace('<!--INDEX-->', () => index).replace('<!--SHOWING-->', () => showing).replace('<!--PIECES-->', () => list);
 
 const link = (field, issue) => {
@@ -29,7 +29,7 @@ module.exports = async (req, res) => {
   const field = one(req.query.field);
   const issue = one(req.query.issue);
   try {
-    const items = await read('submissions?journal=eq.chronicle&status=eq.approved&select=slug,title,abstract,field_name,fields,issues,decided_at&order=decided_at.desc');
+    const items = await read('submissions?journal=eq.chronicle&status=eq.approved&select=slug,title,abstract,plain_summary,pinned,field_name,fields,issues,decided_at&order=decided_at.desc');
     const inField = items.filter((i) => !field || i.fields.includes(field));
     const inIssue = items.filter((i) => !issue || i.issues.includes(issue));
     const shown = inField.filter((i) => inIssue.includes(i));
@@ -39,6 +39,13 @@ module.exports = async (req, res) => {
     <ul><li><a href="/#publications"${field || issue ? '' : ' aria-current="true"'}>All pieces <span>${items.length}</span></a></li></ul>${group('Field', count(inIssue, 'fields'), field, (tag) => link(tag, issue))}${group('What went wrong', count(inField, 'issues'), issue, (tag) => link(field, tag))}
 </details>
 <script>if (matchMedia('(min-width: 1000px)').matches) document.getElementById('index').open = true;</script>`;
+    const top = items.find((i) => i.pinned);
+    const pinned = top ? `<aside class="pinned" aria-label="Pinned">
+    <p class="pinned-label">Pinned</p>
+    <h2><a href="/pieces/${esc(top.slug)}.html">${esc(top.title)}</a></h2>
+    <p class="pinned-text">${esc(top.plain_summary || top.abstract)}</p>
+    <p><a href="/pieces/${esc(top.slug)}.html">Read it</a></p>
+</aside>` : '';
     const showing = field || issue
       ? `    <p class="showing">Showing ${shown.length} of ${items.length}: <b>${esc([field, issue].filter(Boolean).join(' · '))}</b>. <a href="/#publications">Show all</a></p>`
       : '';
@@ -47,9 +54,9 @@ module.exports = async (req, res) => {
         <h3><a href="/pieces/${esc(i.slug)}.html">${esc(i.title)}</a></h3>
         <p>${esc(i.abstract)}</p>
       </li>`).join('\n');
-    send(res, 200, fill(index, showing, list));
+    send(res, 200, fill(pinned, index, showing, list));
   } catch (error) {
     console.error(error);
-    send(res, 503, fill('', '', '<li><p>The publications could not be loaded just now. Please try again in a few minutes.</p></li>'));
+    send(res, 503, fill('', '', '', '<li><p>The publications could not be loaded just now. Please try again in a few minutes.</p></li>'));
   }
 };

@@ -80,6 +80,26 @@ ul.sources span { color: var(--muted); font-size: 16px; overflow-wrap: anywhere;
   .index { position: sticky; top: 20px; margin-top: 40px; max-height: calc(100vh - 40px); overflow-y: auto; }
 }
 
+/* Pinned piece: top of the page on phones, above the text on laptops, right sidebar on wide screens */
+.pinned { margin-top: 32px; border: 2px solid var(--accent); background: rgba(255, 246, 225, 0.7); padding: 18px 20px; font-family: "Source Serif 4", Georgia, serif; font-size: 17px; line-height: 1.45; }
+.pinned-label { font-family: var(--sans); font-size: 14px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); }
+.pinned h2 { margin: 8px 0 10px; font-family: var(--serif); font-size: 24px; font-weight: 700; line-height: 1.25; letter-spacing: 0; text-transform: none; color: var(--ink); }
+.pinned h2 a { color: inherit; text-decoration: none; }
+.pinned h2 a:hover, .pinned a { color: var(--accent); }
+.pinned-text { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 7; overflow: hidden; margin-bottom: 10px; }
+@media (min-width: 1000px) {
+  .pinned { grid-column: 2; margin-top: 40px; }
+  .with-index:has(.pinned) .index { grid-column: 1; grid-row: 1 / span 2; }
+  .with-index:has(.pinned) .content { grid-column: 2; }
+}
+@media (min-width: 1300px) {
+  .with-index:has(.pinned) { max-width: 1400px; grid-template-columns: 240px minmax(0, 1fr) 290px; gap: 0 44px; }
+  .with-index:has(.pinned) .pinned { grid-column: 3; grid-row: 1; position: sticky; top: 20px; }
+  .with-index:has(.pinned) .index { grid-row: 1; }
+  .with-index:has(.pinned) .content { grid-row: 1; }
+  body:has(.pinned) .masthead .wrap { max-width: 1400px; }
+}
+
 /* Small caps labels in Cinzel */
 .topbar, .masthead .kicker, h2, .status, footer, .masthead .issue { font-family: var(--sans); }
 .topbar { letter-spacing: 0.1em; }
